@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Tıbbi Terminoloji: etkileşimli çalışma</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#636368,#a1a1a6);--field:light-dark(#fff,#1c1c1e);--pan:light-dark(#fff,#1c1c1e);--line:light-dark(#d1d1d6,#48484a);--main:light-dark(#0066cc,#4da3ff);--on:light-dark(#fff,#001a33);--o:#0066cc;--k:#b4235a;--s:#1a7f37;--u:#636368;--ok:light-dark(#1a7f37,#4cd471);--no:light-dark(#c9252d,#ff7a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.in{max-width:1040px;margin:auto;padding-inline:max(4vw,16px)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3.4vw,32px);line-height:1.1}h2{font-size:clamp(26px,4.6vw,40px);line-height:1.1}h3{font-size:18px}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:10px}
+button{cursor:pointer;border:2px solid var(--main);background:none;padding:8px 18px;font-weight:500}
+button.f{background:var(--main);color:var(--on)}button:disabled{opacity:.4;cursor:default}
+select,input{border:2px solid var(--line);background:var(--bg);padding:8px 12px;max-width:100%}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+[hidden]{display:none!important}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--field);padding-top:20px}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:14px;max-width:660px}
+nav a{display:grid;place-items:center;min-height:48px;text-decoration:none;color:inherit;font-weight:500;border-radius:10px 10px 0 0;font-size:15px}
+nav a[aria-current]{background:var(--bg);color:var(--main);font-weight:700}
+@media(max-width:480px){nav a{font-size:14px}}
+</style>
+<header><div class="in"><a href="./" style="display:inline-flex;align-items:center;min-height:44px;color:var(--main);text-decoration:none">‹ Sınava dön</a><h1>Tıbbi Terminoloji</h1><p class="mut">Parçayı tanı, terimi çöz, finale hazırlan.</p>
+<nav aria-label="Bölümler"><a href="#anlatim">Anlatım</a><a href="#parcala">Parçala</a><a href="#hoca">Hoca</a><a href="#kartlar">Kartlar</a><a href="#test">Test</a></nav></div></header>
+<style>
+main{padding-block:22px 40px}
+.stage{background:var(--field);border-radius:18px;padding:clamp(20px,4vw,40px) clamp(14px,3vw,36px);text-align:center}
+.word{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.pt{border:0;border-radius:12px;color:#fff;padding:12px clamp(10px,2vw,22px);font-weight:700;font-size:clamp(23px,5.6vw,50px);line-height:1.1;display:grid;gap:6px;justify-items:center;align-content:start}
+.pt small{font-size:14px;font-weight:400;line-height:1.3;max-width:15ch}
+.o{background:var(--o)}.k{background:var(--k)}.s{background:var(--s)}.u{background:var(--u)}
+.mean{margin-top:16px;font-size:clamp(18px,2.6vw,22px);font-weight:500}
+.say{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:var(--bg)}
+.say svg{width:20px;height:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);margin-top:26px}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+.txt h2{margin-bottom:12px}.txt ul{padding-left:20px;margin:12px 0 0}.txt li{margin-bottom:7px}
+.try{background:var(--pan);border-radius:14px;padding:18px;align-self:start}
+.ops{display:grid;gap:8px;margin-top:12px}.ops button{text-align:left;background:var(--bg);border-color:var(--line);font-weight:400}
+.ops button.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);font-weight:700}.ops button.no{border-color:var(--no);text-decoration:line-through}.ops button:disabled{opacity:1}
+.fb{margin-top:12px}.fb b.g{color:var(--ok)}.fb b.r{color:var(--no)}
+.bar{height:8px;background:var(--pan);border-radius:4px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:var(--main)}
+.end{justify-content:space-between;margin-top:26px}
+</style>
+<main class="in">
+<section id="v-anlatim"><div class="row"><label for="lsel">Konu</label><select id="lsel"></select><span class="mut" id="lpos"></span></div><div class="bar"><i id="lbar"></i></div>
+<div class="stage" id="lstage"></div><div class="two"><div class="txt" id="ltxt"></div><div class="try" id="ltry"></div></div>
+<div class="row end"><button id="lprev">Geri</button><button id="lnext" class="f">İleri</button></div></section>
+<style>.key{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0;font-size:15px}.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c);margin-right:6px;vertical-align:-2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips button{padding:6px 12px;border-color:var(--line)}.chips button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--on)}</style>
+<section id="v-parcala" hidden><div class="stage" id="pstage"></div>
+<div class="key"><span style="--c:var(--o)">önek</span><span style="--c:var(--k)">kök</span><span style="--c:var(--s)">sonek</span><span style="--c:var(--u)">birleştirme ünlüsü</span></div>
+<div class="row"><label for="pq">Terim ara</label><input id="pq" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ör. itis, kulak"><button id="phide" aria-pressed="false">Anlamları gizle</button></div>
+<div class="chips" id="plist"></div></section>
+<style>#v-hoca h2{margin-bottom:10px}#hlist h3{margin:28px 0 6px;font-size:20px}#hlist details{border-top:1px solid var(--line)}#hlist summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:500}#hlist details p{background:var(--pan);border-radius:10px;padding:12px 14px;margin-bottom:14px}</style>
+<section id="v-hoca" hidden><div class="stage" style="text-align:left"><h2>Hoca olsam bunları sorardım</h2><p>Bu bir tahmindir, gerçek sınav sorusu değildir. Notlarda en çok tekrarlanan ve özellikle “karıştırma” denilen konulardan seçildi.</p><p style="margin:8px 0 16px">Önce cevabı kendin söyle, sonra soruya dokunup kontrol et.</p><div class="row"><button class="f" id="hgo">Bu sorularla test ol</button><button id="hall">Tüm cevapları aç</button></div></div><div id="hlist"></div></section>
+<style>.card{width:100%;min-height:260px;border:0;background:var(--field);border-radius:18px;padding:26px 18px;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;font-weight:400}
+.card strong{font-size:clamp(28px,7vw,54px);line-height:1.1;overflow-wrap:anywhere}.card .m{font-size:20px;font-weight:500}</style>
+<section id="v-kartlar" hidden><div class="row"><label for="csel">Konu</label><select id="csel"></select><label for="cdir">Ön yüz</label><select id="cdir"><option value="en">İngilizce</option><option value="tr">Türkçe</option></select></div>
+<div class="bar"><i id="cbar"></i></div><p class="mut" id="cpos" aria-live="polite"></p><div id="cbox" style="margin-top:12px"></div></section>
+<style>.q{font-size:clamp(20px,3vw,26px);font-weight:500;line-height:1.3}.score{font-size:clamp(52px,12vw,96px);font-weight:700;line-height:1;color:var(--main)}
+.tag{background:var(--main);color:var(--on);border-radius:6px;padding:2px 8px;font-size:14px}
+.wl{list-style:none;padding:0;margin:20px 0}.wl li{padding:12px 0;border-top:1px solid var(--line)}#tform{margin-top:14px}#tform input{flex:1 1 200px}.set{display:grid;gap:16px;justify-items:start}</style>
+<section id="v-test" hidden><div id="tbox"></div></section>
+<p class="mut" style="margin-top:44px;font-size:14px">İçerik 1–7 ve 9–14. hafta ders notlarından. Listedeki “süspasyon” notlarda geçmiyor, “od” ise tek başına geçmiyor (büyük olasılıkla odyn- ya da ot-); ikisi sorulara konmadı, doğrusunu teyit et. “Perilingual” da notlarda yok, bu yüzden testte sorulmaz.</p>
+</main>
+<footer style="background:var(--field);text-align:center;padding:20px 16px;font-weight:700">Made By ANIL</footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const TOP={ses:'Ses ve konuşma',bilgi:'Ses bilgisi',kok:'Kökler',yut:'Ağız ve yutma',kulak:'Kulak ve işitme',nor:'Nöroloji',rap:'Rapor dili'};
+// terim | Türkçesi | sorularda kullanılan anlam | konu | parçalar (metin:tür:anlam) | not
+const RAW=`phonation|fonasyon|vokal kıvrım titreşimiyle ses üretimi|ses|phon:k:ses,ation:s:işlem, oluşum|
+resonance|rezonans|sesin farinks, ağız ve burunda şekillenmesi|ses||Ses kaynağı larinkstedir; rezonans o sesi biçimlendirir.
+articulation|artikülasyon|konuşma seslerinin dil, dudak ve çeneyle üretilmesi|ses|articul:k:artikülasyon,ation:s:işlem, oluşum|
+prosody|prozodi|konuşmanın vurgu, ritim ve ezgisi|ses||Tekdüze konuşmada prozodi bozulmuştur.
+breathiness|nefeslilik|sesin havalı, nefesli duyulması|ses||Glottis tam kapanmayınca görülebilir.
+dysphonia|disfoni|ses bozukluğu|ses|dys:o:güçlük, bozukluk,phon:k:ses,ia:s:durum|Ses vardır ama bozuktur.
+aphonia|afoni|ses yokluğu|ses|a:o:yokluk,phon:k:ses,ia:s:durum|Aphasia ile karıştırma: o dil bozukluğudur.
+laryngitis|larenjit|larinks iltihabı|ses|laryng:k:larinks,itis:s:iltihap|Yazım: laryn-g-itis.
+hypernasality|hipernazalite|nazal rezonansın artması|ses|hyper:o:fazla,nas:k:burun,ality:s:özellik|Azalması hyponasality.
+fluent|akıcı|akıcı (konuşma)|ses||fluently = akıcı biçimde, fluency = akıcılık.
+phoneme|fonem|anlam ayırt eden en küçük ses birimi|bilgi|phon:k:ses,eme:s:birim|bal / dal: tek fonem değişince anlam değişir.
+phonetics|fonetik|konuşma seslerinin fiziksel yönünü inceleyen alan|bilgi|phon:k:ses,etics:s:inceleme alanı|Nasıl ve nerede üretiliyor?
+phonology|fonoloji|dilin ses sistemini inceleyen alan|bilgi|phon:k:ses,o:u:bağlar,logy:s:bilim|Sesler dilde nasıl düzenleniyor?
+phonogram|fonogram|sesi gösteren yazılı işaret|bilgi|phon:k:ses,o:u:bağlar,gram:s:kayıt, grafik|
+phon-|kök|ses|kok||dysphonia, phoneme
+phasi-|kök|konuşma, dil|kok||-phasia: aphasia = afazi
+lingu-|kök|dil (organ)|kok||sublingual = dil altı. gloss- da dil demektir.
+scrip-|kök|yazma|kok||graph- ile aynı anlam
+graph-|kök|yazma|kok||agraphia = yazma bozukluğu
+prosod-|kök|prozodi|kok||prosodic = prozodik
+oro-|kök|ağız|kok||oropharynx = orofarinks
+stomat-|kök|ağız|kok||stomatitis = ağız iltihabı
+pharyng-|kök|farinks (yutak)|kok||pharyngitis = farenjit
+laryng-|kök|larinks (gırtlak)|kok||laryngoscopy = larinks incelemesi
+neur-|kök|sinir|kok||neurology = nöroloji
+myel-|kök|omurilik|kok||Bağlama göre kemik iliği de olabilir.
+mening-|kök|beyin-omurilik zarları|kok||meningitis = menenjit
+cerebell-|kök|beyincik|kok||cerebr- ise serebrum demektir.
+radicul-|kök|sinir kökü|kok||radiculopathy = sinir kökü bozukluğu
+-lysis|sonek|çözülme, ayrışma|kok||Sonektir, sonda yer alır.
+ot-|kök|kulak|kok||otitis = kulak iltihabı
+odyn-|kök|ağrı|kok||odynophagia = ağrılı yutma
+odynophagia|odinofaji|ağrılı yutma|yut|odyn:k:ağrı,o:u:bağlar,phag:k:yeme, yutma,ia:s:durum|Dysphagia ise güç yutmadır.
+polyphagia|polifaji|aşırı yeme|yut|poly:o:çok,phag:k:yeme, yutma,ia:s:durum|
+phagocytosis|fagositoz|hücrenin bir maddeyi yutması|yut|phag:k:yeme, yutma,o:u:bağlar,cyt:k:hücre,osis:s:durum, süreç|
+nasopharyngeal|nazofaringeal|burun ve farinksle ilgili|yut|nas:k:burun,o:u:bağlar,pharyng:k:farinks,eal:s:ilgili|
+oropharyngeal|orofaringeal|ağız ve farinksle ilgili|yut|or:k:ağız,o:u:bağlar,pharyng:k:farinks,eal:s:ilgili|
+salivary|tükürükle ilgili|tükürükle ilgili|yut|saliv:k:tükürük,ary:s:ilgili|salivary gland = tükürük bezi
+sialography|siyalografi|tükürük bezlerinin görüntülenmesi|yut|sial:k:tükürük bezi,o:u:bağlar,graphy:s:görüntüleme|Yazım: sialogra-ph-y.
+sialadenitis|siyaladenit|tükürük bezi iltihabı|yut|sial:k:tükürük,aden:k:bez,itis:s:iltihap|
+stomatitis|stomatit|ağız iltihabı|yut|stomat:k:ağız,itis:s:iltihap|
+glossitis|glossit|dil iltihabı|yut|gloss:k:dil,itis:s:iltihap|
+esophagitis|özofajit|yemek borusu iltihabı|yut|esophag:k:özofagus,itis:s:iltihap|
+unilateral hearing loss|tek taraflı işitme kaybı|tek taraflı işitme kaybı|kulak||uni- = tek, lateral = taraf
+bilateral sensorineural hearing loss|iki taraflı sensörinöral işitme kaybı|iki taraflı sensörinöral işitme kaybı|kulak||bi- = iki. Yazım: sensori-neural.
+conductive hearing loss|iletim tipi işitme kaybı|dış veya orta kulak kaynaklı işitme kaybı|kulak||conduction = iletim
+sensorineural hearing loss|sensörinöral işitme kaybı|iç kulak veya işitme siniri kaynaklı işitme kaybı|kulak||Koklea ya da sinir
+mixed hearing loss|mikst (karma) işitme kaybı|iletim ve sensörinöral kaybın birlikte olması|kulak||mixed = karma
+prelingual|dil öncesi|dil gelişmeden önce|kulak|pre:o:önce,lingu:k:dil,al:s:ilgili|
+perilingual|dil edinimi sırasında|dil edinimi sırasında|kulak|peri:o:çevresinde,lingu:k:dil,al:s:ilgili|Bu terim ders notlarında geçmiyor.
+postlingual|dil sonrası|dil geliştikten sonra|kulak|post:o:sonra,lingu:k:dil,al:s:ilgili|Yazım: postli-n-gual.
+otitis|otit|kulak iltihabı|kulak|ot:k:kulak,itis:s:iltihap|externa = dış, media = orta, interna = iç
+mild|hafif|hafif derece|kulak||mild → moderate → moderately severe → severe → profound
+moderate|orta|orta derece|kulak||Derece bilgisidir, tür değildir.
+severe|ileri|ileri derece|kulak||profound = çok ileri
+neurology|nöroloji|sinir sistemi bilimi|nor|neur:k:sinir,o:u:bağlar,logy:s:bilim|
+neuropathy|nöropati|sinirle ilişkili hastalık|nor|neur:k:sinir,o:u:bağlar,pathy:s:hastalık, bozukluk|Neuralgia ise sinir ağrısıdır.
+encephalitis|ensefalit|beyin iltihabı|nor|encephal:k:beyin,itis:s:iltihap|
+myelopathy|miyelopati|omurilikle ilişkili bozukluk|nor|myel:k:omurilik,o:u:bağlar,pathy:s:hastalık, bozukluk|
+radiculalgia|radikülalji|sinir kökü kaynaklı ağrı|nor|radicul:k:sinir kökü,algia:s:ağrı|Sinir kökü basısında görülebilir.
+-plegia|pleji|felç (tam)|nor||hemiplegia = bir yarıda felç
+-paresis|parezi|kısmi felç, güçsüzlük|nor||hemiparesis = bir yarıda güçsüzlük
+history|öykü|hastanın geçmiş bilgisi|rap||Tek başına tanı demek değildir.
+finding|bulgu|değerlendirmede gözlenen veya ölçülen durum|rap||Semptomu hasta söyler, bulguyu uzman saptar.
+diagnosis|tanı, teşhis|tanı, teşhis|rap||diagnostic = tanısal
+referral|sevk, yönlendirme|sevk, yönlendirme|rap||Consultation ise uzman görüşüdür.
+follow-up|izlem, takip|izlem, takip|rap||“Follow-up was recommended.” = İzlem önerildi.
+language assessment|dil değerlendirmesi|dil değerlendirmesi|rap||
+voice evaluation|ses değerlendirmesi|ses değerlendirmesi|rap||voice = ses, speech = konuşma
+swallowing assessment|yutma değerlendirmesi|yutma değerlendirmesi|rap||swallowing = yutma`;
+const EXTRA=`dysphagia||yutma güçlüğü||dys:o:güçlük, bozukluk,phag:k:yeme, yutma,ia:s:durum|
+aphasia||edinilmiş dil bozukluğu||a:o:yokluk,phas:k:konuşma, dil,ia:s:durum|
+dysarthria||nörolojik motor konuşma bozukluğu||dys:o:güçlük, bozukluk,arthr:k:burada artikülasyon,ia:s:durum|Tuzak: arthr- normalde “eklem” demektir ama bu terim eklem bozukluğu değildir.
+alexia||edinilmiş okuma bozukluğu||a:o:yokluk,lex:k:kelime, okuma,ia:s:durum|
+dysgraphia||yazma bozukluğu||dys:o:güçlük, bozukluk,graph:k:yazma,ia:s:durum|
+otalgia||kulak ağrısı||ot:k:kulak,algia:s:ağrı|
+otorrhea||kulak akıntısı||ot:k:kulak,o:u:bağlar,rrhea:s:akıntı|
+rhinitis||burun iltihabı||rhin:k:burun,itis:s:iltihap|
+rhinorrhea||burun akıntısı||rhin:k:burun,o:u:bağlar,rrhea:s:akıntı|
+audiology||işitme bilimi, odyoloji||audi:k:işitme,o:u:bağlar,logy:s:bilim|
+audiogram||işitme eşiklerinin grafiği||audi:k:işitme,o:u:bağlar,gram:s:kayıt, grafik|Audiometry ölçümdür, audiometer cihazdır.
+tympanometry||orta kulak ölçümü||tympan:k:kulak zarı,o:u:bağlar,metry:s:ölçüm|
+otoscopy||kulağın incelenmesi||ot:k:kulak,o:u:bağlar,scopy:s:inceleme|Otoscope ise aracın adıdır.
+sublingual||dil altı||sub:o:altında,lingu:k:dil,al:s:ilgili|
+palatoplasty||damak onarımı||palat:k:damak,o:u:bağlar,plasty:s:cerrahi onarım|
+meningitis||beyin-omurilik zarı iltihabı||mening:k:zarlar,itis:s:iltihap|
+neuralgia||sinir ağrısı||neur:k:sinir,algia:s:ağrı|
+hemiplegia||vücudun bir yarısında felç||hemi:o:yarım,plegia:s:felç|
+hemiparesis||vücudun bir yarısında güçsüzlük||hemi:o:yarım,paresis:s:kısmi felç|
+craniotomy||kafatasına cerrahi kesi||crani:k:kafatası,o:u:bağlar,tomy:s:kesi|
+tachycardia||hızlı kalp atımı||tachy:o:hızlı,card:k:kalp,ia:s:durum|
+cardiomegaly||kalp büyümesi||cardi:k:kalp,o:u:bağlar,megaly:s:büyüme|
+osteoarthritis||kemik ve eklem iltihabı||oste:k:kemik,o:u:bağlar,arthr:k:eklem,itis:s:iltihap|İki kök arasına “o” geldi.`;
+const parse=r=>r.split('\n').map(l=>{const [en,tr,m,t,p,n]=l.split('|');return{en,tr,m,t,n,p:p?p.split(/,(?=[a-z]+:[okus]:)/).map(x=>x.split(':')):null}});
+const T=parse(RAW),X=parse(EXTRA),D=[...T,...X].filter(t=>t.p),by=e=>[...T,...X].find(t=>t.en===e);
+// Dersler: konu, başlık, metin, gösterilen terim, soru, şıklar (ilki doğru), açıklama
+const L=[
+['Terim çözme','Terimi sondan çöz','<p>Tıbbi terimler anlamlı parçalardan kurulur. En kolay sıra: <b>sonek, kök, önek, bütün anlam.</b></p><ul><li><b>Önek</b> başta durur: yön, sayı, hız, yokluk.</li><li><b>Kök</b> asıl konudur: çoğunlukla organ.</li><li><b>Sonek</b> sonda durur: durum, hastalık, işlem.</li></ul>','dysphagia','Bir terimi çözerken önce hangi parçaya bakmak en kolayıdır?',['Sonek','Önek','Kök','Ünlü'],'Sonek terimin türünü söyler: iltihap mı, ağrı mı, ölçüm mü?'],
+['Terim çözme','Aradaki “o” ne işe yarar?','<p>Birleştirme ünlüsünün anlamı yoktur, okumayı kolaylaştırır.</p><ul><li>Sonek ünsüzle başlıyorsa gelir: arthr<b>o</b>pathy</li><li>Sonek ünlüyle başlıyorsa gelmez: laryngitis</li><li>İki kök arasında gelir: oste<b>o</b>arthritis</li><li>Önek ile kök arasında gelmez: subhepatic</li></ul>','osteoarthritis','laryng + itis birleşince hangisi olur?',['laryngitis','laryngoitis','laryngotis','larynitis'],'-itis ünlüyle başladığı için araya “o” girmez.'],
+['Terim çözme','Aynı kök, farklı sonek','<p>Kök aynı kalır, sonek anlamı değiştirir.</p><ul><li>ot + <b>itis</b>: kulak iltihabı</li><li>ot + <b>algia</b>: kulak ağrısı</li><li>ot + o + <b>rrhea</b>: kulak akıntısı</li><li>ot + o + <b>scopy</b>: kulağın incelenmesi</li></ul>','otalgia','“Burun akıntısı” hangisidir?',['rhinorrhea','rhinoscopy','rhinoplasty','otorrhea'],'rhin- burun, -rrhea akıntı demektir.'],
+['Terim çözme','Yokluk mu, bozukluk mu?','<p><b>a- / an-</b> yokluk, <b>dys-</b> güçlük ya da bozukluk bildirir.</p><ul><li>dysphonia: ses var ama bozuk</li><li>aphonia: ses yok</li><li><b>hyper-</b> fazla, <b>hypo-</b> az</li><li><b>brady-</b> yavaş, <b>tachy-</b> hızlı</li></ul>','aphonia','Hyponasality ne demektir?',['Azalmış nazal rezonans','Artmış nazal rezonans','Azalmış ses şiddeti','Artmış vokal çaba'],'hypo- az demektir.'],
+['Ses ve konuşma','Konuşmanın 5 alt sistemi','<ul><li><b>Respirasyon:</b> hava akımı</li><li><b>Fonasyon:</b> ses kaynağı</li><li><b>Rezonans:</b> sesi şekillendirme</li><li><b>Artikülasyon:</b> sesleri biçimlendirme</li><li><b>Prozodi:</b> melodi ve ritim</li></ul>','phonation','Vokal kıvrımların titreşmesiyle ses oluşması hangisidir?',['Fonasyon','Rezonans','Prozodi','Artikülasyon'],'Ses kaynağı fonasyondur; rezonans o sesi şekillendirir.'],
+['Ses ve konuşma','Sesi tarif etmek','<ul><li><b>Pitch:</b> perde, tiz ya da pes</li><li><b>Loudness:</b> algılanan şiddet</li><li><b>Breathiness:</b> nefesli ses</li><li><b>Roughness:</b> pürüzlü ses</li><li><b>Strain:</b> gergin ses</li></ul><p style="margin-top:12px">Hoarseness (ses kısıklığı) bir belirtidir, hastalık adı değildir.</p>','dysphonia','Sesin havalı duyulması hangisidir?',['breathiness','roughness','loudness','harshness'],'breath nefes demektir. Glottis tam kapanmayınca görülebilir.'],
+['Ses ve konuşma','Üç bozukluğu ayır','<ul><li><b>Afazi:</b> sorun dilin kendisinde</li><li><b>Dizartri:</b> konuşma hareketinin yürütülmesinde</li><li><b>Konuşma apraksisi:</b> hareketin planlanmasında</li></ul><p style="margin-top:12px">Dysarthria içindeki arthr- seni “eklem”e götürmesin; terim bütün olarak motor konuşma bozukluğudur.</p>','dysarthria','Kişi ne diyeceğini biliyor ama konuşma hareketini planlayamıyor. Hangisi?',['Apraksi','Dizartri','Afazi','Disfoni'],'Planlama ve programlama sorunu apraksidir.'],
+['Ses bilgisi','Fonem, fonetik, fonoloji','<ul><li><b>Fonem:</b> anlam ayırt eden en küçük ses birimi</li><li><b>Fonetik:</b> sesin fiziksel yönü</li><li><b>Fonoloji:</b> dilin ses sistemi</li></ul><p style="margin-top:12px">Bal ile dal yalnız bir fonemle ayrılır. Buna <b>minimal çift</b> denir.</p>','phoneme','“Bu ses fiziksel olarak nasıl üretiliyor?” sorusu hangi alana aittir?',['Fonetik','Fonoloji','Semantik','Morfoloji'],'Fonetik fiziksel yönü, fonoloji dil içindeki düzeni inceler.'],
+['Ses bilgisi','Dilin 5 alanı','<ul><li><b>Fonoloji:</b> ses sistemi</li><li><b>Morfoloji:</b> sözcük yapısı</li><li><b>Sözdizimi:</b> cümle yapısı</li><li><b>Semantik:</b> anlam</li><li><b>Pragmatik:</b> sosyal kullanım</li></ul><p style="margin-top:12px">Fonem anlam ayırır, <b>morfem</b> anlam taşır.</p>','phonology','Sıra alma ve bağlama uygun konuşma hangi alandır?',['Pragmatik','Semantik','Sözdizimi','Morfoloji'],'Pragmatik dilin sosyal ve bağlamsal kullanımıdır.'],
+['Kulak ve işitme','Dıştan içe kulak','<ul><li><b>Dış:</b> auricle / pinna (kulak kepçesi), dış kulak yolu</li><li><b>Orta:</b> kulak zarı, malleus (çekiç), incus (örs), stapes (üzengi)</li><li><b>İç:</b> cochlea (koklea), vestibule (vestibül)</li></ul><p style="margin-top:12px">Tinnitus kulak çınlamasıdır.</p>','otitis','Stapes hangi kemikçiktir?',['Üzengi','Çekiç','Örs','Kafatası'],'Malleus çekiç, incus örs, stapes üzengidir.'],
+['Kulak ve işitme','Ölçüm, cihaz, grafik','<ul><li>audio<b>metry</b>: ölçüm işlemi</li><li>audio<b>meter</b>: ölçüm cihazı</li><li>audio<b>gram</b>: sonucun grafiği</li><li><b>OAE:</b> otoakustik emisyonlar</li><li><b>ABR:</b> işitsel beyin sapı yanıtı</li></ul>','audiogram','İşitme eşiklerinin grafiksel kaydı hangisidir?',['audiogram','audiometer','audiometry','audiology'],'-gram kayıt ya da grafik demektir.'],
+['Kulak ve işitme','İşitme kaybının türü','<ul><li><b>Conductive:</b> iletim tipi; dış veya orta kulak</li><li><b>Sensorineural:</b> koklea veya işitme siniri</li><li><b>Mixed:</b> ikisi birlikte</li></ul><p style="margin-top:12px"><b>Prelingual</b> dil gelişmeden önce, <b>postlingual</b> sonra demektir.</p>','postlingual','Sorun kokleadaysa kayıp hangi türdür?',['sensorineural','conductive','unilateral','moderate'],'Koklea iç kulaktadır. Unilateral tarafı, moderate dereceyi söyler.'],
+['Kulak ve işitme','Bir odyoloji cümlesini oku','<p>“Bilateral moderate sensorineural hearing loss with a sloping configuration.”</p><ul><li><b>Bilateral:</b> taraf, iki taraflı</li><li><b>Moderate:</b> derece, orta</li><li><b>Sensorineural:</b> tür</li><li><b>Sloping:</b> biçim, eğimli</li></ul><p style="margin-top:12px">Derece sırası: mild, moderate, moderately severe, severe, profound.</p>','audiology','“Severe” bize neyi söyler?',['Derece','Taraf','Tür','Biçim'],'Severe ileri derece demektir.'],
+['Ağız ve yutma','-phagia ailesi','<ul><li><b>dys</b>phagia: güç yutma</li><li><b>odyno</b>phagia: ağrılı yutma</li><li><b>poly</b>phagia: aşırı yeme</li><li><b>a</b>phagia: yutamama</li></ul><p style="margin-top:12px">Phagocytosis ise hücrenin bir maddeyi yutmasıdır.</p>','odynophagia','Ağrılı yutma hangisidir?',['odynophagia','polyphagia','dysphagia','aphagia'],'odyn- ağrı demektir.'],
+['Ağız ve yutma','Bölgeyi kökten bul','<ul><li><b>oro- / stomat-</b> ağız</li><li><b>gloss- / lingu-</b> dil</li><li><b>palat-</b> damak, <b>bucc-</b> yanak</li><li><b>pharyng-</b> yutak, <b>laryng-</b> gırtlak</li><li><b>esophag-</b> yemek borusu</li></ul>','oropharyngeal','Glossitis nerenin iltihabıdır?',['Dil','Ağız','Damak','Yutak'],'gloss- dil demektir. Ağız iltihabı stomatitis olur.'],
+['Ağız ve yutma','Tükürük terimleri','<ul><li><b>saliv-</b> tükürük: salivary gland, tükürük bezi</li><li><b>sial-</b> tükürük ve tükürük bezi</li><li><b>-graphy</b> görüntüleme: sialography</li></ul><p style="margin-top:12px">Bolus yutulmaya hazır lokma, mastication çiğneme, deglutition yutmadır.</p>','sialadenitis','Tükürük bezinin görüntülenmesi nasıl yazılır?',['sialography','sialograhy','sialografy','siyalography'],'Sonek -graphy; “ph” harflerine dikkat.'],
+['Nöroloji','Sinir sistemi haritası','<ul><li><b>neur-</b> sinir</li><li><b>encephal-</b> beyin</li><li><b>cerebr-</b> serebrum, <b>cerebell-</b> beyincik</li><li><b>mening-</b> beyin-omurilik zarları</li><li><b>myel-</b> omurilik, bağlama göre kemik iliği</li><li><b>radicul-</b> sinir kökü</li></ul>','myelopathy','Cerebellar hangi yapıyla ilgilidir?',['Beyincik','Serebrum','Omurilik','Sinir kökü'],'cerebell- beyincik, cerebr- serebrumdur.'],
+['Nöroloji','Felç mi, güçsüzlük mü?','<ul><li><b>-plegia:</b> felç</li><li><b>-paresis:</b> kısmi felç, güçsüzlük</li><li><b>hemi-</b> bir yarı</li><li><b>para-</b> iki bacak</li><li><b>quadri- / tetra-</b> dört ekstremite</li></ul>','hemiparesis','Paraplegia ne demektir?',['İki bacakta felç','Bir yarıda felç','Dört uzuvda felç','Bir yarıda güçsüzlük'],'para- iki alt ekstremite, -plegia felç demektir.'],
+['Nöroloji','Ağrı, iltihap, hastalık','<ul><li>neur<b>algia</b>: sinir ağrısı</li><li>neuro<b>pathy</b>: sinir hastalığı</li><li>encephal<b>itis</b>: beyin iltihabı</li><li>radicul<b>algia</b>: sinir kökü kaynaklı ağrı</li></ul>','radiculalgia','Encephalopathy’deki -pathy hangi anlamı verir?',['hastalık','iltihap','ağrı','felç'],'-pathy hastalık ya da bozukluk bildirir.'],
+['Rapor dili','Raporun sırası','<ul><li><b>History:</b> öykü</li><li><b>Assessment / evaluation:</b> değerlendirme</li><li><b>Finding, result:</b> bulgu, sonuç</li><li><b>Diagnosis:</b> tanı</li><li><b>Recommendation, follow-up:</b> öneri, izlem</li></ul>',null,'“Follow-up was recommended.” ne demektir?',['İzlem önerildi','Tanı konuldu','Sevk reddedildi','Öykü alındı'],'follow-up izlem, recommended önerildi demektir.'],
+['Rapor dili','Kim söyledi, kim saptadı?','<ul><li><b>Symptom:</b> hastanın söylediği yakınma</li><li><b>Finding:</b> değerlendirmede saptanan durum</li><li><b>Referral:</b> sevk, yönlendirme</li><li><b>Consultation:</b> uzman görüşü</li><li><b>Screening:</b> tarama; tanı değildir</li></ul>',null,'“Referred to ENT” ne demektir?',['KBB’ye yönlendirildi','KBB görüşü yazıldı','KBB tanısı konuldu','KBB taraması yapıldı'],'refer yönlendirmek, ENT kulak burun boğaz demektir.']];
+const LW={19:['History','Finding','Diagnosis','Follow-up'],20:['Symptom','Finding','Referral']};
+// Hoca olsam: grup, konu, açık soru, kısa cevap, test sorusu, şıklar (ilki doğru)
+const HG=['Neredeyse kesin sorardım','Büyük olasılıkla sorardım','Şaşırtmak için sorardım'];
+const HO=[
+[0,'yut','dysphagia terimini parçala','dys- (güçlük) + phag (yutma) + -ia (durum) = yutma güçlüğü','dysphagia hangi parçalardan oluşur?',['dys + phag + ia','dysp + hag + ia','dys + phagi + a','dysph + ag + ia']],
+[0,'ses','dysphonia, aphonia, aphasia farkı nedir?','ses bozuk / ses yok / dil bozukluğu','dysphonia, aphonia, aphasia sırasıyla nedir?',['ses bozuk, ses yok, dil bozukluğu','ses yok, ses bozuk, dil bozukluğu','dil bozukluğu, ses yok, ses bozuk','ses bozuk, dil bozukluğu, ses yok']],
+[0,'kok','-itis, -algia, -rrhea ne demek? Kulakla örnek ver','iltihap (otitis), ağrı (otalgia), akıntı (otorrhea)','-itis, -algia, -rrhea sırasıyla nedir?',['iltihap, ağrı, akıntı','ağrı, iltihap, akıntı','iltihap, akıntı, ağrı','akıntı, ağrı, iltihap']],
+[0,'ses','Konuşmanın 5 alt sistemini yaz','respirasyon, fonasyon, rezonans, artikülasyon, prozodi','Hangisi konuşmanın 5 alt sisteminden biri değildir?',['Semantik','Rezonans','Fonasyon','Respirasyon']],
+[0,'bilgi','Fonem, fonetik, fonoloji farkı nedir?','anlam ayırt eden birim / sesin fiziksel yönü / dilin ses sistemi','Dilin ses sistemini inceleyen alan hangisidir?',['Fonoloji','Fonetik','Morfoloji','Semantik']],
+[0,'kulak','Audiometry, audiometer, audiogram farkı nedir?','ölçüm / cihaz / grafik','Audiometry, audiometer, audiogram sırasıyla nedir?',['ölçüm, cihaz, grafik','cihaz, ölçüm, grafik','grafik, cihaz, ölçüm','ölçüm, grafik, cihaz']],
+[0,'kulak','“Bilateral moderate sensorineural hearing loss” cümlesini çöz','iki taraflı (taraf), orta (derece), sensörinöral (tür) işitme kaybı','“Bilateral moderate sensorineural hearing loss” ne demektir?',['iki taraflı, orta derecede, sensörinöral kayıp','iki taraflı, ileri derecede, sensörinöral kayıp','tek taraflı, orta derecede, sensörinöral kayıp','iki taraflı, orta derecede, iletim tipi kayıp']],
+[0,'rap','Semptom ile bulgu farkı nedir?','hasta söyler / değerlendirmede saptanır','Hastanın kendi söylediği yakınma hangisidir?',['symptom','finding','result','diagnosis']],
+[1,'ses','Afazi, dizartri, apraksi farkı nedir?','dil / hareketin yürütülmesi / hareketin planlanması','Sorun konuşma hareketinin yürütülmesindeyse hangisi düşünülür?',['Dizartri','Apraksi','Afazi','Afoni']],
+[1,'nor','-plegia ile -paresis farkı nedir?','tam felç / kısmi felç, güçsüzlük','Hemiparesis ile hemiplegia sırasıyla nedir?',['yarıda güçsüzlük, yarıda felç','yarıda felç, yarıda güçsüzlük','bacaklarda felç, yarıda felç','yarıda ağrı, yarıda güçsüzlük']],
+[1,'nor','cerebral ile cerebellar farkı nedir?','serebrum / beyincik','cerebral ile cerebellar sırasıyla neyle ilgilidir?',['serebrum, beyincik','beyincik, serebrum','serebrum, omurilik','omurilik, beyincik']],
+[1,'yut','dysphagia ile odynophagia farkı nedir?','güç yutma / ağrılı yutma','dysphagia ile odynophagia sırasıyla nedir?',['güç yutma, ağrılı yutma','ağrılı yutma, güç yutma','güç yutma, aşırı yeme','yutamama, ağrılı yutma']],
+[1,'ses','hypernasality ile hyponasality farkı nedir?','nazal rezonans fazla / az','Nazal rezonansın azalması hangisidir?',['hyponasality','hypernasality','nasal emission','breathiness']],
+[1,'ses','pitch ile loudness farkı nedir?','tiz-pes / güçlü-zayıf','Pitch neyi anlatır?',['Sesin tiz ya da pes algılanmasını','Sesin güçlü ya da zayıf algılanmasını','Sesin nefesli ya da gergin olmasını','Sesin ağız ya da burundan çıkmasını']],
+[1,'bilgi','Dilin 5 alanını yaz','fonoloji, morfoloji, sözdizimi, semantik, pragmatik','Hangisi dilin 5 alanından biri değildir?',['Prozodi','Semantik','Pragmatik','Morfoloji']],
+[1,'rap','referral ile consultation farkı nedir?','yönlendirme / uzman görüşü','referral ile consultation sırasıyla nedir?',['yönlendirme, uzman görüşü','uzman görüşü, yönlendirme','yönlendirme, klinik izlenim','tarama, uzman görüşü']],
+[2,'ses','dysarthria neden “eklem bozukluğu” diye çevrilmez?','Çünkü bütün terim motor konuşma bozukluğunu anlatır.','dysarthria nasıl bir bozukluktur?',['motor konuşma','eklem hareketi','dili anlama','ses kısıklığı']],
+[2,'nor','myel- her zaman omurilik midir?','Hayır, bağlama göre kemik iliği de olabilir.','myel- kökü omurilik dışında neyi gösterebilir?',['kemik iliği','sinir kökü','beyin zarı','kas dokusu']],
+[2,'kulak','severe ile sloping aynı tür bilgi midir?','Hayır, biri derece, diğeri biçimdir.','severe ile sloping sırasıyla hangi bilgiyi verir?',['derece, biçim','biçim, derece','taraf, biçim','derece, taraf']],
+[2,'kulak','Odyogram bir test midir?','Hayır, test sonucunun grafiğidir.','Odyogram nedir?',['test sonucunun grafiği','işitmeyi ölçen cihaz','işitme ölçüm işlemi','kulağı inceleme aracı']],
+[2,'ses','hoarseness bir hastalık adı mıdır?','Hayır, belirtidir.','hoarseness (ses kısıklığı) nedir?',['bir belirti','bir hastalık','bir ölçüm','bir ameliyat']],
+[2,'kok','“laryngitis” teriminde neden birleştirme ünlüsü yok?','Çünkü sonek ünlüyle başlıyor.','“laryngitis” teriminde neden “o” yoktur?',['Sonek ünlüyle başlıyor','Sonek ünsüzle başlıyor','Terimde iki kök bulunuyor','Terimde önek bulunuyor']]];
+const HQ=HO.map(([g,t,a,c,q,o])=>({k:'m',h:1,t,q,o,e:`Kısa cevap: ${c}`}));
+// Elle yazılmış diğer test soruları
+const H=[
+['bilgi','“bal” ile “dal” ne tür bir örnektir?',['Minimal çift','Bağlı morfem','Fonolojik süreç','Ünsüz kümesi'],'Tek fonemle ayrılan iki anlamlı kelime minimal çifttir.'],
+['bilgi','Anlam veya dilbilgisel işlev taşıyan en küçük birim?',['Morfem','Fonem','Hece','Harf'],'Fonem anlam ayırır, morfem anlam taşır.'],
+['kok','“-lysis” terimin neresinde yer alır?',['Sonda','Başta','Ortada','Her yerde'],'-lysis sonektir: çözülme, ayrışma.'],
+['yut','Pharynx ve larynx sırasıyla nedir?',['Yutak, gırtlak','Gırtlak, yutak','Damak, gırtlak','Yutak, damak'],'Farinks yutak, larinks gırtlaktır.'],
+['kulak','“Unilateral severe conductive hearing loss” cümlesinde tür hangisidir?',['conductive','unilateral','severe','hearing'],'Unilateral taraf, severe derece bilgisidir.'],
+['nor','Meningitis nerenin iltihabıdır?',['Beyin-omurilik zarları','Beyincik ve beyin sapı','Omurilik sinir kökleri','Serebrum ve kafatası'],'mening- zarları gösterir.'],
+['rap','Screening ne demektir?',['Tarama','Tanı','Sevk','İzlem'],'Tarama tek başına tanı koydurmaz.']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const low=s=>s.replace(/[İIı]/g,'i').toLowerCase().normalize('NFC');
+const en=s=>`<span lang="en">${esc(s)}</span>`;
+let S={l:0,done:{},p:'odynophagia',known:{},ct:'all',cd:'en',t:null,tt:'all',tn:20};
+const save=()=>{try{localStorage.setItem('tt1',JSON.stringify(S))}catch(e){}};
+const canSay='speechSynthesis'in window&&'SpeechSynthesisUtterance'in window;
+const sayB=t=>canSay&&!/^-|-$/.test(t)?`<button class="say" type="button" data-say="${esc(t)}" aria-label="${esc(t)}, İngilizce dinle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15 8a5 5 0 0 1 0 8M17.5 5a9 9 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Dinle</button>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='en-US';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(x){}});
+const word=(t,hide)=>`<div class="word" lang="en">${t.p.map(([x,c,m])=>`<div class="pt ${c}"><b>${x}</b>${hide?'':`<small lang="tr">${esc(m)}</small>`}</div>`).join('')}</div>`;
+const why=t=>(t.p?t.p.filter(p=>p[1]!='u').map(p=>`${en(p[0])} (${esc(p[2])})`).join(' + ')+'. ':'')+esc(t.n||'');
+// Anlatım
+const units=[...new Set(L.map(l=>l[0]))];
+$('lsel').innerHTML=units.map(u=>`<option>${u}</option>`).join('');
+const quiz=(box,q,ops,exp,cb)=>{const o=shuf(ops);box.innerHTML=`${q}<div class="ops">${o.map((x,i)=>`<button type="button" data-i="${i}">${esc(x)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+ box.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{const ok=o[b.dataset.i]===ops[0];box.querySelectorAll('.ops button').forEach(z=>{z.disabled=true;if(o[z.dataset.i]===ops[0])z.classList.add('ok')});if(!ok)b.classList.add('no');box.querySelector('.fb').innerHTML=`<b class="${ok?'g':'r'}">${ok?'Doğru.':'Olmadı.'}</b> ${exp}`;cb(ok,o[b.dataset.i])})};
+const lpos=()=>$('lpos').textContent=`Adım ${S.l+1} / ${L.length}, ${Object.keys(S.done).length} soru çözüldü`;
+const lesson=()=>{const i=S.l,[u,h,b,w,q,o,x]=L[i];$('lsel').value=u;lpos();$('lbar').style.width=(i+1)/L.length*100+'%';
+ $('lstage').innerHTML=w?word(by(w))+`<p class="mean">${en(w)}: ${esc(by(w).m)}</p>${sayB(w)}`:`<div class="word" lang="en">${LW[i].map((x,j)=>`<div class="pt ${'oksu'[j]}"><b>${x}</b></div>`).join('')}</div>`;
+ $('ltxt').innerHTML=`<h2>${h}</h2>${b}`;quiz($('ltry'),`<h3>Dene</h3><p style="margin-top:6px">${q}</p>`,o,esc(x),()=>{S.done[i]=1;save();lpos()});
+ $('lprev').disabled=!i;$('lnext').textContent=i==L.length-1?'Hoca sorularına geç':'İleri';save()};
+const go=d=>{if(S.l+d>=L.length){location.hash='hoca';return}S.l+=d;lesson();$('v-anlatim').scrollIntoView({block:'start'})};
+$('lprev').onclick=()=>go(-1);$('lnext').onclick=()=>go(1);$('lsel').onchange=e=>{S.l=L.findIndex(l=>l[0]===e.target.value);lesson()};
+// Parçala
+let hide=false;
+const part=()=>{const t=by(S.p);$('pstage').innerHTML=word(t,hide)+(hide?`<p class="mean">Parçaların anlamını söyle, sonra göster.</p>`:`<p class="mean">${esc(t.m)}</p>${t.n?`<p style="margin-top:6px">${esc(t.n)}</p>`:''}`)+sayB(t.en);
+ const q=low($('pq').value.trim());const l=D.filter(t=>!q||low(t.en+' '+t.m+' '+t.p.map(p=>p[2]).join(' ')).includes(q));$('plist').innerHTML=l.map(t=>`<button type="button" lang="en" data-t="${t.en}" aria-pressed="${t.en===S.p}">${t.en}</button>`).join('')||'<p>Bu aramaya uyan terim yok.</p>'};
+$('plist').onclick=e=>{const b=e.target.closest('[data-t]');if(b){S.p=b.dataset.t;save();part();$('plist').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});if($('pstage').getBoundingClientRect().top<0)$('pstage').scrollIntoView({block:'start'})}};
+$('pq').oninput=part;$('phide').onclick=()=>{hide=!hide;$('phide').textContent=hide?'Anlamları göster':'Anlamları gizle';$('phide').setAttribute('aria-pressed',hide);part()};
+// Hoca
+$('hlist').innerHTML=HG.map((g,i)=>`<h3>${g}</h3>`+HO.filter(x=>x[0]==i).map(x=>`<details><summary>${esc(x[2])}</summary><p>${esc(x[3])}</p></details>`).join('')).join('');
+$('hall').onclick=()=>{const d=[...$('hlist').querySelectorAll('details')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);$('hall').textContent=o?'Tüm cevapları kapat':'Tüm cevapları aç'};
+// Kartlar
+const opts='<option value="all">Tüm konular</option>'+Object.entries(TOP).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('csel').innerHTML=opts;
+let Q=[],open=false;const pool=()=>T.filter(t=>S.ct=='all'||t.t==S.ct);
+const deal=()=>{Q=shuf(pool().filter(t=>!S.known[t.en]));open=false;card()};
+const card=()=>{const a=pool(),k=a.length-Q.length;$('cbar').style.width=k/a.length*100+'%';$('cpos').textContent=`${a.length} karttan ${k} tanesini biliyorsun, ${Q.length} kart kaldı.`;
+ if(!Q.length){$('cbox').innerHTML=`<div class="stage"><h2>Bu konu tamam</h2><p style="margin:10px 0 16px">Kartların hepsini bildin.</p><button class="f" id="cre">Bu konuyu baştan çalış</button></div>`;$('cre').onclick=()=>{a.forEach(t=>delete S.known[t.en]);save();deal()};return}
+ const t=Q[0],f=S.cd=='en'?en(t.en):esc(t.m);
+ $('cbox').innerHTML=`<button class="card" id="cc" type="button" aria-expanded="${open}"><span class="mut">${TOP[t.t]}</span><strong${S.cd=='tr'?' style="font-size:clamp(22px,4.6vw,34px)"':''}>${f}</strong>${open?`<span class="m">${S.cd=='en'?esc(t.m):en(t.en)}</span>${low(t.tr)!=low(t.m)?`<span>${esc(t.tr)}</span>`:''}<span>${why(t)}</span>`:'<span class="mut">Cevabı görmek için dokun</span>'}</button><div class="row" style="margin-top:12px;justify-content:center"><button id="cno">Tekrar</button><button id="cok" class="f">Biliyorum</button>${S.cd=='en'||open?sayB(t.en).replace('class="say"','class="say" style="margin:0"'):''}</div>`;
+ $('cc').onclick=()=>{open=!open;card();$('cc').focus()};$('cno').onclick=()=>{Q.push(Q.shift());open=false;card()};$('cok').onclick=()=>{S.known[t.en]=1;save();Q.shift();open=false;card()}};
+$('csel').onchange=e=>{S.ct=e.target.value;save();deal()};$('cdir').onchange=e=>{S.cd=e.target.value;save();open=false;card()};
+// Test
+const TT=T.filter(t=>t.en!='perilingual');
+const isR=t=>/^-|-$/.test(t.en);
+const mc=t=>{const d=Math.random()<.5,f=d?'m':'en';const c=TT.filter(x=>x!==t&&x.m!==t.m&&isR(x)==isR(t)&&!(t.en.includes('sensorineural')&&x.en.includes('sensorineural')));
+ const near=(a,n)=>a.sort((x,y)=>Math.abs(x[f].length-t[f].length)-Math.abs(y[f].length-t[f].length)).slice(0,n);
+ const seen={},pick=[];for(const x of [...shuf(near(c.filter(x=>x.t==t.t),6)).slice(0,2),...shuf(near([...c],10))])if(pick.length<3&&!seen[x[f]]){seen[x[f]]=1;pick.push(x[f])}
+ return{k:'m',t:t.t,q:d?`${t.en} ne demektir?`:`“${t.m}” hangisidir?`,o:[t[f],...pick],e:`${t.en}: ${t.m}. ${why(t).replace(/<[^>]+>/g,'')}`}};
+const sp=t=>({k:'s',t:t.t,q:`İngilizcesini yaz: ${t.m}`,a:t.en,e:`${t.en}: ${t.m}. ${why(t).replace(/<[^>]+>/g,'')}`});
+const inT=t=>S.tt=='all'||t==S.tt;
+const build=()=>{if(S.tt=='hoca')return shuf(HQ);
+ const n=S.tn,a=TT.filter(t=>inT(t.t)),ho=shuf(HQ.filter(x=>inT(x.t))).slice(0,Math.round(n*.4)),h=shuf(H.filter(x=>inT(x[0]))).slice(0,Math.round(n*.1)).map(([t,q,o,e])=>({k:'m',t,q,o,e}));
+ const s=shuf(a.filter(t=>!isR(t)&&t.en.split(' ').length<3)).slice(0,Math.round(n*.25)).map(sp),used=new Set(s.map(x=>x.a)),m=shuf(a.filter(t=>!used.has(t.en))).slice(0,Math.max(0,n-ho.length-h.length-s.length)).map(mc);
+ return[...ho,...shuf([...s,...h,...m])]};
+const start=q=>{S.t={q,i:0,w:[],r:0};save();ask()};
+$('hgo').onclick=()=>{start(shuf(HQ));location.hash='test'};
+const setup=()=>{$('tbox').innerHTML=`<div class="stage"><div class="set" style="max-width:440px;margin:auto;text-align:left"><h2>Kendini dene</h2><p>Önce “hoca olsam sorardım” soruları, sonra karışık çoktan seçmeli ve yazım soruları gelir. Hepsi notlardan türetilmiş tahminlerdir, çıkmış soru değildir.</p><label for="tsel">Konu</label><select id="tsel">${opts}<option value="hoca">Yalnız hoca soruları (${HQ.length})</option></select><label for="tnum">En fazla soru</label><select id="tnum"><option>10</option><option>20</option><option>30</option></select><button class="f" id="tgo">Teste başla</button></div></div>`;$('tsel').value=S.tt;$('tnum').value=S.tn;const lk=()=>$('tnum').disabled=S.tt=='hoca';lk();$('tsel').onchange=e=>{S.tt=e.target.value;lk();save()};$('tnum').onchange=e=>{S.tn=+e.target.value;save()};$('tgo').onclick=()=>start(build())};
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=c}return p[b.length]};
+const ask=()=>{const R=S.t;if(R.i>=R.q.length)return result();const q=R.q[R.i],n=R.q.length;
+ $('tbox').innerHTML=`<div class="row"><span>Soru ${R.i+1} / ${n}</span><span class="mut">${TOP[q.t]}</span>${q.h?'<span class="tag">Hoca sorabilir</span>':''}<span class="mut">${R.r} doğru</span></div><div class="bar"><i style="width:${R.i/n*100}%"></i></div><div class="try" id="tq" style="padding:clamp(18px,4vw,34px)"></div><div class="row end"><button id="tquit">Testi bırak</button><button class="f" id="tnext" hidden>Sonraki</button></div>`;
+ const done=(ok,g)=>{if(ok)R.r++;else R.w.push({...q,g});R.i++;save();$('tnext').hidden=false;$('tnext').textContent=R.i>=n?'Sonucu gör':'Sonraki';$('tnext').focus()};
+ if(q.k=='m')quiz($('tq'),`<p class="q">${esc(q.q)}</p>`,q.o,esc(q.e),done);
+ else{const h=q.a[0]+' … ('+q.a.replace(/[^a-z]/g,'').length+' harf)';$('tq').innerHTML=`<p class="q">${esc(q.q)}</p><p class="mut" style="margin-top:6px">İpucu: ${esc(h)}</p><form id="tform" class="row"><input id="tin" lang="en" aria-label="Cevabın" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="f">Kontrol et</button></form><div class="fb" aria-live="polite"></div>`;
+  $('tform').onsubmit=e=>{e.preventDefault();const v=$('tin').value.trim();if(!v||$('tin').disabled)return;const z=s=>low(s).replace(/[\s-]+/g,' '),ok=z(v)===z(q.a),near=!ok&&lev(z(v),z(q.a))<=2;$('tin').disabled=true;$('tform').querySelector('button').disabled=true;$('tq').querySelector('.fb').innerHTML=`<b class="${ok?'g':'r'}">${ok?'Doğru.':near?'Çok yakın, yazıma dikkat.':'Olmadı.'}</b> ${esc(q.e)}<br>${sayB(q.a)}`;done(ok,v)}}
+ $('tnext').onclick=ask;$('tquit').onclick=()=>{S.t=null;save();setup()}};
+const result=()=>{const R=S.t,n=R.q.length;$('tbox').innerHTML=`<div class="stage"><p class="score">${R.r} / ${n}</p><p class="mean">${R.w.length?`${R.w.length} soruyu tekrar çözmek iyi olur.`:'Hepsi doğru.'}</p><div class="row" style="justify-content:center;margin-top:16px">${R.w.length?'<button class="f" id="tre">Yanlışları tekrar çöz</button>':''}<button id="tnew">Yeni test</button></div></div>${R.w.length?`<ul class="wl">${R.w.map(w=>`<li><b>${esc(w.q)}</b><br><span class="mut">Senin cevabın: ${esc(w.g)}. Doğrusu: ${esc(w.a||w.o[0])}.</span><br>${esc(w.e)}</li>`).join('')}</ul>`:''}`;
+ if(R.w.length)$('tre').onclick=()=>start(shuf(R.w));$('tnew').onclick=()=>{S.t=null;save();setup()}};
+const V=['anlatim','parcala','hoca','kartlar','test'];
+const show=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:V[0];V.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash.slice(1)==v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+const boot=d=>{let o=d&&d.S;if(!o)try{o=JSON.parse(localStorage.getItem('tt1'))}catch(e){}if(o)S={...S,...o};if(!L[S.l])S.l=0;if(!by(S.p)?.p)S.p='odynophagia';$('csel').value=S.ct;$('cdir').value=S.cd;lesson();part();deal();S.t?ask():setup();show()};
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script></body></html>
