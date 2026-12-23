@@ -117,3 +117,4 @@ const KAVRAM = [
 ["\"Differential diagnosis\" ne demektir?",["Ayırıcı tanı","Kesin tanı","Tanısal test","Klinik izlenim"],"rapor","Kesin tanı bildirmez."]
 ];
 const KONULAR = {parca:"Kök, önek, sonek",ses:"Ses",dil:"Dil ve konuşma",kulak:"Kulak ve işitme",yutma:"Ağız, boğaz, yutma",noro:"Nöroloji",rapor:"Rapor dili"};
+const DERS={ad:"Tıbbi Terminoloji",anahtar:"tts",calisma:"calisma.html",alt:"Anlatım, terim parçalama ve bilgi kartları",yazim:true};
