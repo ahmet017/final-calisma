@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tıbbi Terminoloji Sınavı</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#15302b;--mut:#566b66;--line:#cfdbd7;--acc:#0f6b5c;--on:#fff;--ok:#1b7a3d;--okb:#e0f3e6;--no:#b3261e;--nob:#fbe6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1b19;--card:#182826;--ink:#e6f0ed;--mut:#9db3ad;--line:#34504a;--acc:#6fd0bc;--on:#08201b;--ok:#7fd99b;--okb:#17382a;--no:#ff9c94;--nob:#43211f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.9rem;line-height:1.15;margin:0 0 8px}h2{font-size:1.35rem;line-height:1.3;margin:0 0 18px;overflow-wrap:anywhere}
+p{margin:0 0 14px}.mut{color:var(--mut);font-size:.95rem}fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:650;margin-bottom:8px;padding:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}button,.chip span{font:inherit;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;cursor:pointer}
+.chip input{position:absolute;opacity:0}.chip span{display:inline-block}.chip input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:650}.main:disabled{opacity:.45;cursor:default}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px}.opt.sec{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.no{background:var(--nob);border-color:var(--no)}.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+input[type=text]{font:inherit;width:100%;min-height:50px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+.top{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-variant-numeric:tabular-nums;margin-bottom:8px}.bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:24px}.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.fb{padding:12px 14px;border-radius:10px;margin:4px 0 16px}.fb.ok{background:var(--okb)}.fb.no{background:var(--nob)}.score{font-size:3.4rem;font-weight:750;line-height:1;margin:8px 0}
+table{width:100%;border-collapse:collapse;margin-bottom:24px}td{padding:8px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.y{border-top:1px solid var(--line);padding:14px 0}.y p{margin:0 0 4px}footer{text-align:center;color:var(--mut);margin-top:40px}
+</style></head><body><main id="app"></main><footer>Made By ANIL</footer>
+<script src="sorular.js"></script><script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let mem={yanlis:[],son:null};try{mem=Object.assign(mem,JSON.parse(localStorage.getItem('tts')||'{}'))}catch(e){}
+const kaydet=()=>{try{localStorage.setItem('tts',JSON.stringify(mem))}catch(e){}};
+// soru havuzu
+const H=[];
+const ce=(arr,i,k)=>{const x=arr[i];return mix(arr.filter(y=>y!==x&&y[2]===x[2]&&y[k]!==x[k])).map(y=>y[k]).filter((v,j,a)=>a.indexOf(v)===j).slice(0,3)};
+TERIMLER.forEach((t,i)=>{
+ H.push({id:'a:'+t[0],k:t[2],tip:'c',s:`"${t[0]}" ne demektir?`,d:t[1],w:()=>ce(TERIMLER,i,1),a:t[3]});
+ H.push({id:'b:'+t[0],k:t[2],tip:'c',s:`Hangisi "${t[1]}" anlamına gelir?`,d:t[0],w:()=>ce(TERIMLER,i,0),a:t[3]});
+ H.push({id:'y:'+t[0],k:t[2],tip:'y',s:`İngilizcesini yaz: ${t[1]}`,d:t[0],a:t[3]})});
+PARCALAR.forEach((t,i)=>H.push({id:'p:'+t[0],k:t[2],tip:'c',s:`"${t[0]}" ne anlama gelir?`,d:t[1],w:()=>ce(PARCALAR,i,1),a:t[3]?'Örnek: '+t[3]:''}));
+KAVRAM.forEach(t=>H.push({id:'k:'+t[0],k:t[2],tip:'c',s:t[0],d:t[1][0],w:()=>t[1].slice(1),a:t[3]}));
+const ayar={konu:Object.keys(KONULAR),n:20,mod:'sinav',yazim:true};
+let S=null,saat=null;
+const konuOf=q=>q.id.split(':').slice(1).join(':');
+function sec(havuz,n){ // aynı terim bir sınavda iki kez gelmesin, konular ve soru tipleri dengeli olsun
+ const g={};mix(havuz).forEach(q=>(g[q.k]=g[q.k]||[]).push(q));
+ for(const k in g){const b={};g[k].forEach(q=>(b[q.id[0]]=b[q.id[0]]||[]).push(q));const o=[];while(Object.values(b).some(x=>x.length))for(const t of mix(Object.keys(b)))if(b[t].length)o.push(b[t].pop());g[k]=o}
+ const r=[],gor=new Set();
+ while(r.length<n&&Object.values(g).some(x=>x.length))for(const k of mix(Object.keys(g))){while(g[k].length){const q=g[k].shift();if(gor.has(konuOf(q)))continue;gor.add(konuOf(q));r.push(q);break}if(r.length>=n)break}
+ return mix(r)}
+function ana(){clearInterval(saat);S=null;const y=H.filter(q=>mem.yanlis.includes(q.id));
+ app.innerHTML=`<h1>Tıbbi Terminoloji Sınavı</h1><p>Burcu, final için kendini dene. Sorular ders notlarındaki terimlerden geliyor ve her seferinde değişiyor.</p>
+ <fieldset><legend>Nasıl çözmek istiyorsun?</legend><div class="row">${[['sinav','Sınav: sonuç en sonda'],['calis','Çalışma: cevabı hemen gör']].map(([v,t])=>`<label class="chip"><input type="radio" name="mod" value="${v}" ${ayar.mod===v?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>
+ <fieldset><legend>Soru sayısı</legend><div class="row">${[10,20,40].map(v=>`<label class="chip"><input type="radio" name="n" value="${v}" ${ayar.n===v?'checked':''}><span>${v}</span></label>`).join('')}</div></fieldset>
+ <fieldset><legend>Konular</legend><div class="row">${Object.entries(KONULAR).map(([k,t])=>`<label class="chip"><input type="checkbox" name="konu" value="${k}" ${ayar.konu.includes(k)?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>
+ <fieldset><legend>Yazım soruları</legend><div class="row"><label class="chip"><input type="checkbox" name="yazim" ${ayar.yazim?'checked':''}><span>İngilizce terimi yazma soruları da gelsin</span></label></div></fieldset>
+ <div class="row"><button class="main" id="bas">Başla</button>${y.length?`<button id="yan">Yanlışlarımı çöz (${y.length})</button>`:''}</div>
+ <p class="mut" id="not" role="status" style="margin-top:14px">${mem.son?`Son sonucun: ${mem.son.d} / ${mem.son.t}`:'Sınav modunda soru başına 45 saniye süre var.'}</p>`;
+ app.onchange=()=>{ayar.mod=$('[name=mod]:checked').value;ayar.n=+$('[name=n]:checked').value;ayar.konu=[...document.querySelectorAll('[name=konu]:checked')].map(x=>x.value);ayar.yazim=$('[name=yazim]').checked;$('#bas').disabled=!ayar.konu.length;$('#not').textContent=ayar.konu.length?'':'En az bir konu seç.'};
+ $('#bas').onclick=()=>basla(sec(H.filter(q=>ayar.konu.includes(q.k)&&(ayar.yazim||q.tip!=='y')),ayar.n),ayar.mod);
+ if(y.length)$('#yan').onclick=()=>basla(mix(y).slice(0,40),'calis')}
+function basla(qs,mod){app.onchange=null;S={mod,i:0,son:Date.now()+qs.length*45000,q:qs.map(q=>({...q,o:q.tip==='c'?mix([q.d,...q.w()]):null,c:null}))};
+ clearInterval(saat);if(mod==='sinav')saat=setInterval(()=>{const k=S.son-Date.now();if(k<=0)return bitir(true);const e=$('#sure');if(e)e.textContent=sureY(k)},500);soru()}
+const sureY=k=>{k=Math.max(0,Math.ceil(k/1000));return (k/60|0)+':'+String(k%60).padStart(2,'0')};
+const nrm=s=>s.trim().toLowerCase().replace(/ı/g,'i').replace(/i̇/g,'i').replace(/[\s-]+/g,' ');
+const dogru=q=>q.c!=null&&(q.tip==='y'?nrm(q.c)===nrm(q.d):q.c===q.d);
+function soru(){const q=S.q[S.i],cal=S.mod==='calis',bitti=cal&&q.c!=null,son=S.i===S.q.length-1;
+ app.innerHTML=`<div class="top"><span>Soru ${S.i+1} / ${S.q.length}</span><span id="sure">${cal?'Çalışma':sureY(S.son-Date.now())}</span></div><div class="bar"><i style="width:${(S.i+1)/S.q.length*100}%"></i></div>
+ <p class="mut">${KONULAR[q.k]}</p><h2 tabindex="-1">${esc(q.s)}</h2>
+ ${q.tip==='c'?q.o.map((o,j)=>`<button class="opt ${bitti?(o===q.d?'ok':o===q.c?'no':''):o===q.c?'sec':''}" data-j="${j}" aria-pressed="${o===q.c}" ${bitti?'disabled':''}>${'ABCD'[j]}) ${esc(o)}</button>`).join(''):`<input type="text" id="yaz" lang="en" aria-label="İngilizce terim" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(q.c||'')}" ${bitti?'disabled':''}>`}
+ ${bitti?`<div class="fb ${dogru(q)?'ok':'no'}" role="status"><b>${dogru(q)?'Doğru.':'Yanlış. Doğrusu: '+esc(q.d)}</b> ${esc(q.a)}</div>`:''}
+ <div class="row">${!cal&&S.i?'<button id="geri">Geri</button>':''}${cal&&!bitti&&q.tip==='y'?'<button class="main" id="kon">Kontrol et</button>':''}${!cal||bitti?`<button class="main" id="ile">${son?'Bitir':'Sonraki'}</button>`:''}<button id="cik">Sınavdan çık</button></div><p class="mut" id="uy" role="status" style="margin-top:12px"></p>`;
+ const al=()=>{const e=$('#yaz');if(e&&!bitti)q.c=e.value.trim()||null};
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{q.c=q.o[b.dataset.j];if(cal)isle(q);soru()});
+ const kon=()=>{al();if(!q.c)return $('#uy').textContent='Önce terimi yaz.';isle(q);soru()};
+ if($('#kon'))$('#kon').onclick=kon;if($('#geri'))$('#geri').onclick=()=>{al();S.i--;soru()};
+ const ile=()=>{al();if(!son){S.i++;return soru()}const b=S.q.filter(x=>x.c==null).length;if(b&&!S.uyar){S.uyar=1;return $('#uy').textContent=`${b} soru boş. Yine de bitirmek için tekrar Bitir'e bas.`}bitir()};
+ if($('#ile'))$('#ile').onclick=ile;$('#cik').onclick=ana;
+ if($('#yaz')&&!bitti){$('#yaz').oninput=al;$('#yaz').onkeydown=e=>{if(e.key==='Enter')cal?kon():ile()};$('#yaz').focus()}else if(bitti)$('#ile').focus();else $('h2').focus({preventScroll:true})}
+function isle(q){mem.yanlis=mem.yanlis.filter(x=>x!==q.id);if(!dogru(q))mem.yanlis.push(q.id);kaydet()}
+function bitir(sure){clearInterval(saat);const Q=S.q;if(S.mod==='sinav')Q.forEach(isle);const d=Q.filter(dogru).length,b=Q.filter(q=>q.c==null).length;mem.son={d,t:Q.length};kaydet();
+ const g={};Q.forEach(q=>{const x=g[q.k]=g[q.k]||[0,0];x[1]++;if(dogru(q))x[0]++});const y=Q.filter(q=>!dogru(q));
+ app.innerHTML=`<h1>${sure?'Süre doldu':'Sonuç'}</h1><p class="score">${Math.round(d/Q.length*100)}</p><p>${Q.length} soruda ${d} doğru, ${Q.length-d-b} yanlış, ${b} boş.</p>
+ <table>${Object.entries(g).map(([k,[a,t]])=>`<tr><td>${KONULAR[k]}</td><td>${a} / ${t}</td></tr>`).join('')}</table>
+ <div class="row" style="margin-bottom:28px">${y.length?'<button class="main" id="tek">Yanlışları tekrar çöz</button>':''}<button id="ana">Yeni sınav</button></div>
+ ${y.length?`<h2 style="margin-bottom:6px">Bakman gerekenler</h2>${y.map(q=>`<div class="y"><p><b>${esc(q.s)}</b></p><p>Senin cevabın: ${q.c?esc(q.c):'boş'}</p><p>Doğrusu: <b>${esc(q.d)}</b></p><p class="mut">${esc(q.a)}</p></div>`).join('')}`:'<p>Hepsi doğru.</p>'}`;
+ $('#ana').onclick=ana;if(y.length)$('#tek').onclick=()=>basla(mix(y.map(q=>H.find(h=>h.id===q.id))),'calis');scrollTo(0,0)}
+ana();
+</script></body></html>
