@@ -4,7 +4,7 @@
 <meta name="theme-color" media="(prefers-color-scheme:light)" content="#f2f2f7"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#000000">
 <link rel="stylesheet" href="stil.css"></head><body><main id="app"></main><footer>Made By ANIL</footer>
 <script>
-const DOSYA={terminoloji:'sorular.js',dilbilim:'dilbilim.js'};
+const DOSYA={terminoloji:'sorular.js',dilbilim:'dilbilim.js',fizyoloji:'fizyoloji.js'};
 const secili=new URLSearchParams(location.search).get('ders');
 document.write('<script src="'+(DOSYA[secili]||DOSYA.terminoloji)+'"><\/script>');
 </script><script>
@@ -30,10 +30,10 @@ function sec(havuz,n){ // aynı terim bir sınavda iki kez gelmesin, konular ve 
  const g={};mix(havuz).forEach(q=>(g[q.k]=g[q.k]||[]).push(q));
  for(const k in g){const b={};g[k].forEach(q=>(b[q.id[0]]=b[q.id[0]]||[]).push(q));const o=[];while(Object.values(b).some(x=>x.length))for(const t of mix(Object.keys(b)))if(b[t].length)o.push(b[t].pop());g[k]=o}
  const r=[],gor=new Set();
- while(r.length<n&&Object.values(g).some(x=>x.length))for(const k of mix(Object.keys(g))){while(g[k].length){const q=g[k].shift();if(gor.has(konuOf(q)))continue;gor.add(konuOf(q));r.push(q);break}if(r.length>=n)break}
+ while(r.length<n&&Object.values(g).some(x=>x.length))for(const k of mix(Object.keys(g).flatMap(k=>Array(DERS.agirlik?.[k]||1).fill(k)))){while(g[k].length){const q=g[k].shift();if(gor.has(konuOf(q)))continue;gor.add(konuOf(q));r.push(q);break}if(r.length>=n)break}
  return mix(r)}
 function ana(){clearInterval(saat);S=null;const y=H.filter(q=>mem.yanlis.includes(q.id));
- app.innerHTML=`<a class="back" href="./">‹ Dersler</a><h1>${DERS.ad} Sınavı</h1><p class="lead">Sorular ders notlarından geliyor ve her seferinde değişiyor.</p>
+ app.innerHTML=`<a class="back" href="./">‹ Dersler</a><h1>${DERS.ad} Sınavı</h1><p class="lead">Sorular ders notlarından geliyor ve her seferinde değişiyor. ${DERS.aciklama||''}</p>
  <div class="list" style="margin-bottom:28px"><a class="go" href="${DERS.calisma}"><span><b>Etkileşimli çalışma</b><small>${DERS.alt}</small></span></a></div>
  <fieldset><legend>Mod</legend><div class="seg">${[['sinav','Sınav'],['calis','Çalışma']].map(([v,t])=>`<label><input type="radio" name="mod" value="${v}" ${ayar.mod===v?'checked':''}><span>${t}</span></label>`).join('')}</div><p class="hint" id="acik"></p></fieldset>
  <fieldset><legend>Soru sayısı</legend><div class="seg">${[10,20,40].map(v=>`<label><input type="radio" name="n" value="${v}" ${ayar.n===v?'checked':''}><span>${v}</span></label>`).join('')}</div></fieldset>
